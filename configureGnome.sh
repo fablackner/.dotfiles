@@ -151,7 +151,7 @@ gset org.gnome.desktop.input-sources sources "[('xkb', 'de+nodeadkeys')]"
 # Launchers (kglobalshortcutsrc [services])
 # ---------------------------------------------------------
 # On de-nodeadkeys: " = Shift+2, ! = Shift+1, § = Shift+3, $ = Shift+4,
-# & = Shift+6, / = Shift+7. GNOME stores the unshifted key plus Shift.
+# % = Shift+5, & = Shift+6. GNOME stores the unshifted key plus Shift.
 # Desktop files live in kde/.local/share/applications (stowed by doStow.sh).
 # The GNOME session PATH has neither ~/.local/bin nor Homebrew, so kitty is
 # called by its full path and tmux/yazi run in an interactive zsh (.zshrc
@@ -162,7 +162,7 @@ LAUNCHERS=(
   "Chrome|google-chrome|<Shift><Super>1"
   "Kitty tmux|$KITTY zsh -ic 'tmux new-session -A -s main'|<Shift><Super>3"
   "Yazi|$KITTY zsh -ic yazi|<Shift><Super>4"
-  "Kitty|$KITTY|<Shift><Super>7"
+  "Kitty|$KITTY|<Shift><Super>5"
   "Files|nautilus --new-window|<Shift><Super>6"
   "Screenshot|flameshot gui|<Control><Alt>h"
   "Shutdown|gtk-launch sudo-2|<Control><Alt><Super>h"

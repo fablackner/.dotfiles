@@ -1,8 +1,9 @@
 #!/usr/bin/env zsh
 #
-# Update every tool on this machine that the system package manager does not
-# own: Homebrew, the curl-installed toolchains, plain git clones, and the
-# tarball / AppImage installs that ship no updater at all.
+# Update every installed tool on this machine that the system package manager
+# does not own: Homebrew, the curl-installed toolchains, plain git clones, and
+# the tarball / AppImage installs that ship no updater at all. Uninstalled tools
+# are skipped.
 #
 # Steps are independent -- one failure is reported and the rest still run.
 
@@ -11,6 +12,7 @@ setopt no_unset
 
 : ${ZSH:="$HOME/.oh-my-zsh"}
 : ${NVM_DIR:="$HOME/.config/nvm"}
+: ${BUN_INSTALL:="$HOME/.bun"}
 
 local_bin="$HOME/.local/bin"
 
@@ -19,31 +21,78 @@ ok()    { print -P "%F{green}    $1%f" }
 skip()  { print -P "%F{242}    $1%f" }
 fail()  { print -P "%F{red}    $1%f" }
 
+run_cmd() {
+    local cmd=$1
+    step "$cmd"
+    eval "$cmd" || fail "failed: $cmd"
+}
+
+run_if_cmd() {
+    local bin=$1 cmd=$2
+    if (( $+commands[$bin] )); then
+        run_cmd "$cmd"
+    else
+        step "$cmd"
+        skip "not installed"
+    fi
+}
+
 # -----------------------------------------------------------------------------
 # Tools that know how to update themselves
 # -----------------------------------------------------------------------------
 run_self_updaters() {
-    local cmd
+    run_if_cmd brew "brew update && brew upgrade -y"
+
+    if (( $+commands[bun] )); then
+        run_cmd "bun upgrade"
+        if [[ -f "$BUN_INSTALL/install/global/package.json" ]]; then
+            run_cmd "bun update -g"
+        else
+            step "bun update -g"
+            skip "no global packages"
+        fi
+    else
+        step "bun"
+        skip "not installed"
+    fi
+
+    run_if_cmd uv "uv self update && uv tool upgrade --all"
+
+    run_if_cmd rustup "rustup update"
+    run_if_cmd cargo-install-update "cargo install-update -a"
+
+    run_if_cmd juliaup "juliaup self update && juliaup update"
+    run_if_cmd npm "npm update -g"
+    run_if_cmd flatpak "flatpak update -y"
+
     # omz is a shell function, not a binary, so drive its script directly.
-    for cmd in \
-        "brew update && brew upgrade -y" \
-        "bun upgrade && bun update -g" \
-        "uv self update && uv tool upgrade --all" \
-        "rustup update && cargo install-update -a" \
-        "juliaup self update && juliaup update" \
-        "npm update -g" \
-        "flatpak update -y" \
-        "$ZSH/tools/upgrade.sh" \
-        "claude update" \
-        "codex update" \
-        "copilot update" \
-        "agy update" \
-        "curl -fsSL https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n" \
-        "curl -fsSL https://zed.dev/install.sh | sh"
-    do
-        step "$cmd"
-        eval "$cmd" || fail "failed: $cmd"
-    done
+    if [[ -x "$ZSH/tools/upgrade.sh" ]]; then
+        run_cmd "$ZSH/tools/upgrade.sh"
+    else
+        step "$ZSH/tools/upgrade.sh"
+        skip "not installed"
+    fi
+
+    run_if_cmd claude "claude update"
+    run_if_cmd codex "codex update"
+    run_if_cmd agy "agy update"
+    run_if_cmd pi "pi update"
+    run_if_cmd copilot "copilot update"
+    run_if_cmd opencode "opencode update"
+
+    if [[ -x "$HOME/.local/kitty.app/bin/kitty" ]]; then
+        run_cmd "curl -fsSL https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin launch=n"
+    else
+        step "kitty"
+        skip "not installed"
+    fi
+
+    if [[ -x "$HOME/.local/zed.app/bin/zed" ]]; then
+        run_cmd "curl -fsSL https://zed.dev/install.sh | sh"
+    else
+        step "zed"
+        skip "not installed"
+    fi
 }
 
 # -----------------------------------------------------------------------------
@@ -82,6 +131,7 @@ run_quarto() {
     local latest current tmp release prefix
     local -a extracted
     prefix="$HOME/.local/opt/quarto"
+    [[ -x "$prefix/bin/quarto" ]] || { skip "not installed"; return 0 }
     # Read the API response into a variable first: piping it straight into a
     # short-circuiting filter kills curl with a write error mid-transfer.
     release=$(curl -fsSL \
@@ -123,6 +173,8 @@ run_quarto() {
 run_appimage() {
     local label=$1 repo=$2 pattern=$3 glob=$4
     step "$label"
+    local -a existing=("$local_bin"/${~glob}(-.N))
+    (( ${#existing} )) || { skip "not installed"; return 0 }
     local url name old
     url=$(curl -fsSL "https://api.github.com/repos/$repo/releases/latest" \
         | grep -oE "https://github.com/[^\"]*${pattern}" | head -1)

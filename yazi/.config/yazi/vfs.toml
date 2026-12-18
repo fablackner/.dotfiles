@@ -1,0 +1,6 @@
+[sftp.tvpc]
+host = "tvpc"
+user = "f"
+port = 22
+key_file = "~/.ssh/id_ed25519"
+

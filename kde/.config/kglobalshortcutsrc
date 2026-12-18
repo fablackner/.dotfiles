@@ -11,6 +11,25 @@ Switch to Last-Used Keyboard Layout=none,Meta+Alt+L,Switch to Last-Used Keyboard
 Switch to Next Keyboard Layout=none,Meta+Alt+K,Switch to Next Keyboard Layout
 _k_friendly_name=Keyboard Layout Switcher
 
+[ai.wispr.Flow]
+_k_friendly_name=Wispr Flow
+copy_last_text:160+164+88=Meta+Volume Down,Alt+Shift+X,Copy the last dictation
+lens:162+32+91=Meta+J,Meta+Ctrl+Space,Voice command while held
+open_meeting_recorder:164+77+91=Meta+Alt+M,Meta+Alt+M,Open Notetaker
+paste_last_text:160+164+90=Meta+M,Alt+Shift+Z,Paste the last dictation
+polish:164+49+91=Meta+K,Meta+Alt+1,Polish the selected text
+polish_prompt_1:164+50+91=Meta+H,Meta+Alt+2,Polish prompt 1
+popo:160+162+32=Meta+N,Ctrl+Shift+Space,Start or stop hands-free dictation
+ptt:162+164+72=Ctrl+Alt+H,Ctrl+Alt+H,Dictate while held
+ptt:162+32=none,Ctrl+Space,Dictate while held
+ptt:20=Ctrl+Alt+H,CapsLock,Dictate while held
+ptt:85+91=Meta+U,Meta+U,Dictate while held
+view_diff:164+79+91=Meta+Ü,Meta+Alt+O,View diff
+
+[ai.wispr.Flow.Dictation]
+_k_friendly_name=Wispr Flow (while dictating)
+dismiss:27=Esc,Esc,Cancel the dictation
+
 [kmix]
 _k_friendly_name=Audio Volume
 decrease_microphone_volume=Microphone Volume Down,Microphone Volume Down,Decrease Microphone Volume
@@ -235,33 +254,33 @@ view_zoom_in=none,Meta++\tMeta+=,Zoom In
 view_zoom_out=none,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview=Cycle Overview Opposite
+Cycle Overview Opposite=Cycle Overview
 Increase Opacity=Decrease Opacity
 MoveZoomDown=MoveZoomUp
-MoveZoomLeft=MoveZoomRight
+MoveZoomRight=MoveZoomLeft
 Switch One Desktop Up=Switch One Desktop Down
-Switch One Desktop to the Right=Switch One Desktop to the Left
+Switch One Desktop to the Left=Switch One Desktop to the Right
+Switch Window Down=Switch Window Up
 Switch Window Right=Switch Window Left
-Switch Window Up=Switch Window Down
 Switch to Next Desktop=Switch to Previous Desktop
 Switch to Next Screen=Switch to Previous Screen
 Switch to Screen Above=Switch to Screen Below
-Switch to Screen to the Left=Switch to Screen to the Right
-Walk Through Windows=Walk Through Windows (Reverse)
-Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
-Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
+Switch to Screen to the Right=Switch to Screen to the Left
+Walk Through Windows (Reverse)=Walk Through Windows
+Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
+Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
 Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
 Window Grow Horizontal=Window Shrink Horizontal
-Window Lower=Window Raise
-Window One Desktop Up=Window One Desktop Down
-Window One Desktop to the Left=Window One Desktop to the Right
+Window Grow Vertical=Window Shrink Vertical
+Window One Desktop Down=Window One Desktop Up
+Window One Desktop to the Right=Window One Desktop to the Left
 Window One Screen Down=Window One Screen Up
 Window One Screen to the Right=Window One Screen to the Left
+Window Pack Down=Window Pack Up
 Window Pack Right=Window Pack Left
-Window Pack Up=Window Pack Down
-Window Shrink Vertical=Window Grow Vertical
-Window to Next Screen=Window to Previous Screen
-Window to Previous Desktop=Window to Next Desktop
+Window Raise=Window Lower
+Window to Next Desktop=Window to Previous Desktop
+Window to Previous Screen=Window to Next Screen
 view_zoom_in=view_zoom_out
 
 [mediacontrol]
@@ -343,10 +362,7 @@ _launch=none
 _launch=Meta+!
 
 [services][net.local.flameshot.desktop]
-_launch=Ctrl+Alt+H
-
-[services][net.local.google-chrome-2.desktop]
-_launch=Meta+Ö
+_launch=Meta+Ctrl+Alt+H
 
 [services][net.local.google-chrome-3.desktop]
 _launch=Meta+)
@@ -355,7 +371,7 @@ _launch=Meta+)
 _launch=Meta+$
 
 [services][net.local.kitty-3.desktop]
-_launch=Meta+/
+_launch=Meta+%
 
 [services][net.local.kitty.desktop]
 _launch=Meta+§
@@ -402,7 +418,7 @@ ToggleTouchpad=Touchpad Toggle\tMeta+Ctrl+Zenkaku Hankaku
 _launch=Meta+)
 
 [services][sudo-2.desktop]
-_launch=Meta+Ctrl+Alt+H
+_launch=Meta+Ö
 
 [services][sudo-3.desktop]
 _launch=Meta+Backspace

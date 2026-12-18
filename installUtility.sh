@@ -81,6 +81,18 @@ install_bun() {
   export PATH="$BUN_INSTALL/bin:$PATH"
 }
 
+install_rust() {
+  local cargo_bin_dir="$HOME/.cargo/bin"
+
+  if [[ ! -x "$cargo_bin_dir/rustup" || ! -x "$cargo_bin_dir/cargo" ]]; then
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+      | sh -s -- -y --no-modify-path || return
+  fi
+
+  ensure_path_in_file "$HOME/.bashrc" "$cargo_bin_dir"
+  export PATH="$cargo_bin_dir:$PATH"
+}
+
 install_kitty() {
   local kitty_dir="$HOME/.local/kitty.app"
   local local_bin_dir="$HOME/.local/bin"
